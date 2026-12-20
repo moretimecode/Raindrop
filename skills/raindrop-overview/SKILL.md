@@ -11,7 +11,7 @@ Raindrop 是一个轻量级 .NET 微服务框架，提供 6 大能力域、17 �
 
 | 子技能 | NuGet 包 | 一句话 |
 |--------|----------|--------|
-| [Raindrop.Data](../raindrop-data/SKILL.md) | `Raindrop.Data` + `.EFCore` | Entity、AggregateRoot、IEvent、IRepository、规约、分页 |
+| [Raindrop.Data](../raindrop-data/SKILL.md) | `Raindrop.Data` + `.EFCore` | Entity、AggregateRoot、IEvent、IRepository、规约、页码与游标分页 |
 | [Raindrop.UoW](../raindrop-unit-of-work/SKILL.md) | `Raindrop.UnitOfWork.Abstractions` | IUnitOfWork、递归领域事件、[UnitOfWork] 特性 |
 | [Raindrop.CQRS](../raindrop-cqrs/SKILL.md) | `Raindrop.CQRS` + `.FluentValidation` | ICommand/IQuery、Bus、Pipeline Behavior、自动校验 |
 | [Raindrop.EventBus](../raindrop-event-bus/SKILL.md) | `Raindrop.EventBus.*` | IEventBus、本地事件、RabbitMQ、死信重试、幂等消费 |

@@ -16,7 +16,7 @@
 #   make push-server
 
 # ── 配置 ──────────────────────────────────────────────
-VERSION        := 0.0.1
+VERSION        := 0.0.2
 LOCAL_REPO     := $(CURDIR)/nuget-local
 NUGET_SOURCE   := raindrop-local
 REMOTE_SOURCE  := $(or $(NUGET_SERVER_URL),<UNCONFIGURED>)

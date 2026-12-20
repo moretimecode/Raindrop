@@ -42,7 +42,7 @@ Raindrop 是一个**小型 .NET 微服务框架骨架**，基于 .NET 10.0，提
 
 | 类库 | 职责 | 关键类型 |
 |------|------|----------|
-| `Raindrop.Data` | 领域模型基类型 | `IEvent`, `AggregateRoot<TKey>`, `IBusinessRule`, `Pageable` |
+| `Raindrop.Data` | 领域模型基类型 | `IEvent`, `AggregateRoot<TKey>`, `IBusinessRule`, `Pageable`, `Cursor<T>`, `CursorPageable<TCursor>`, `CursorPageableResult<TItem, TCursor>` |
 | `Raindrop.Data.EFCore` | EF Core 仓储/工作单元 | `IRepository<T,TKey>`, `EntityFrameworkCoreUnitOfWork` |
 | `Raindrop.UnitOfWork.Abstractions` | 工作单元契约 | `IUnitOfWork`, `IUnitOfWorkFactory` |
 | `Raindrop.EventBus.Abstractions` | 事件总线契约 | `IEventBus`, `IEventHandler<T>`, `EventRouteAttribute` |

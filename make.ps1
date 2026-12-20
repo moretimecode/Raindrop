@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Version       = "0.0.1"
+$Version       = "0.0.2"
 $LocalRepo     = Join-Path $PSScriptRoot "nuget-local"
 $NugetSource   = "raindrop-local"
 $RemoteSource  = if ($env:NUGET_SERVER_URL) { $env:NUGET_SERVER_URL } else { $null }

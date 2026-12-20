@@ -27,7 +27,7 @@
 7. **配置根策略**：Raindrop.AppConfiguration 支持配置管理。业务服务是否要求单一应用配置根，例如 `AppConfiguration`，而框架包内部配置继续使用 package options/internal options？
 8. **SQL 管理策略**：当前框架仓库没有统一 `sql/` 目录，样例也以演示为主。业务服务是否采用 `sql/vX.Y.sql + sql/update.sql`，还是使用 EF Migration？
 9. **Redis 与分布式锁包**：仓库里还没有 `Raindrop.Redis` 或 RedLock 封装。相关规范先作为应用建议，等包沉淀后再升级为红线。
-10. **发布版本来源**：当前 `make.ps1` 和 `Makefile` 固定 `0.0.1`。是否改成由 `Directory.Build.props`、tag 或 CHANGELOG 首行驱动？
+10. **发布版本来源**：当前 `make.ps1` 和 `Makefile` 固定 `0.0.2`。是否改成由 `Directory.Build.props`、tag 或 CHANGELOG 首行驱动？
 
 ## §1 仓库结构与包边界
 

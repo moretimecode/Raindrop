@@ -1,6 +1,6 @@
 ---
 name: raindrop-data
-description: Raindrop DDD 领域建模基础。当用户需要 Entity、AggregateRoot、领域事件、业务规则、仓储、规约、分页等 DDD 构建块时使用。
+description: Raindrop DDD 领域建模基础。当用户需要 Entity、AggregateRoot、领域事件、业务规则、仓储、规约、页码或游标分页等 DDD 构建块时使用。
 ---
 
 # Raindrop.Data — DDD 领域建模基础
@@ -85,12 +85,14 @@ public void ChangeBuyer(Guid buyerId)
 
 ## 分页
 
-```csharp
-using Raindrop.Data.Paging;
+命名空间为 `Raindrop.Data.Paging`。先根据调用方的翻页方式选择契约。
 
-var request = new Pageable(pageIndex: 1, pageSize: 20, orderBy: "CreatedTime", isDesc: true);
-// 结果：PageableResult<T>(items, totalCount, request)
-```
+- 跳转到指定页用 `Pageable` 和 `PageableResult<T>(totalCount, items)`。页码从 1 开始，按需处理 `RefreshTotal`。
+- 连续加载用 `CursorPageable<TCursor>` 和 `CursorPageableResult<TItem, TCursor>`，从 0.0.2 起提供。首次请求省略游标，默认页大小 20，页大小必须为正。后续仅在 `HasMore` 为真时传入 `NextCursor`。
+- `Cursor<T>` 的 `T` 需满足 `notnull`。用 `HasValue` 区分空游标与零值或空字符串，空游标读取 `Value` 会抛异常。末页省略下一页游标，结果对传入的 List 做只读浅复制。
+- 查询实现确定排序和边界。同一排序值可能重复时用唯一编号作为第二排序键，并把两个值都放进游标。多取一个分页单位判断是否还有下一页，游标指向本页实际返回的边界，续查要排除该边界。
+
+示例见[分页说明](../../docs/raindrop-data-usage.md)和[游标分页测试](../../test/Raindrop.Data.Tests/CursorPagingTests.cs)。
 
 ## 规约
 
