@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- ── 编译 ── -->
-    <RaindropTargetFramework>net10.0</RaindropTargetFramework>
+    <RaindropTargetFramework>net11.0</RaindropTargetFramework>
     <TargetFramework>$(RaindropTargetFramework)</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -12,20 +12,20 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package Versions">
-    <ApolloConfigurationVersion>2.11.0</ApolloConfigurationVersion>
-    <CoverletCollectorVersion>10.1.0</CoverletCollectorVersion>
-    <MapsterVersion>10.0.13</MapsterVersion>
+    <ApolloConfigurationVersion>3.0.0</ApolloConfigurationVersion>
+    <CoverletCollectorVersion>10.1.1</CoverletCollectorVersion>
+    <MapsterVersion>10.0.16</MapsterVersion>
     <MediatRSourceVersion>12.5.0</MediatRSourceVersion>
-    <MicrosoftEntityFrameworkCoreVersion>10.0.13</MicrosoftEntityFrameworkCoreVersion>
-    <MicrosoftExtensionsVersion>10.0.13</MicrosoftExtensionsVersion>
-    <MicrosoftNetTestSdkVersion>18.11.0</MicrosoftNetTestSdkVersion>
-    <NpgsqlVersion>10.0.3</NpgsqlVersion>
-    <NpgsqlEntityFrameworkCorePostgreSqlVersion>10.0.3</NpgsqlEntityFrameworkCorePostgreSqlVersion>
-    <OpenTelemetryVersion>1.19.1</OpenTelemetryVersion>
-    <OpenTelemetryInstrumentationVersion>1.19.0</OpenTelemetryInstrumentationVersion>
-    <RabbitMqClientVersion>7.2.2</RabbitMqClientVersion>
+    <MicrosoftEntityFrameworkCoreVersion>11.0.1</MicrosoftEntityFrameworkCoreVersion>
+    <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
+    <MicrosoftNetTestSdkVersion>18.13.0</MicrosoftNetTestSdkVersion>
+    <NpgsqlVersion>11.0.0</NpgsqlVersion>
+    <NpgsqlEntityFrameworkCorePostgreSqlVersion>11.0.0</NpgsqlEntityFrameworkCorePostgreSqlVersion>
+    <OpenTelemetryVersion>1.22.0</OpenTelemetryVersion>
+    <OpenTelemetryInstrumentationVersion>1.22.0</OpenTelemetryInstrumentationVersion>
+    <RabbitMqClientVersion>7.3.1</RabbitMqClientVersion>
     <XunitVersion>2.9.3</XunitVersion>
-    <XunitRunnerVisualStudioVersion>3.1.5</XunitRunnerVisualStudioVersion>
+    <XunitRunnerVisualStudioVersion>4.0.2</XunitRunnerVisualStudioVersion>
     <FluentValidationVersion>12.2.0</FluentValidationVersion>
   </PropertyGroup>
 </Project>

@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Version       = "0.0.2"
+$Version       = "0.0.3"
 $LocalRepo     = Join-Path $PSScriptRoot "nuget-local"
 $NugetSource   = "raindrop-local"
 $RemoteSource  = if ($env:NUGET_SERVER_URL) { $env:NUGET_SERVER_URL } else { $null }
@@ -56,7 +56,8 @@ function Build-Packages {
         Write-Host "  已注册: $NugetSource -> $LocalRepo"
     }
     else {
-        Write-Host "  已存在: $NugetSource"
+        dotnet nuget update source $NugetSource --source $LocalRepo
+        Write-Host "  已更新: $NugetSource -> $LocalRepo"
     }
 
     Write-Host ""

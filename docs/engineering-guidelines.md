@@ -4,9 +4,9 @@
 > 本文是 Raindrop 仓库以及基于 Raindrop 创建的 .NET 微服务的工程规范草案。
 > `AGENTS.md` 适合只放红线和指针，细则统一维护在本文。
 >
-> 当前技术栈：.NET 10 / ASP.NET Core / Raindrop.CQRS(MediatR) / Raindrop.Data(EF Core) / RabbitMQ / Redis(待沉淀包) / Raindrop.AppConfiguration / OpenTelemetry。
+> 当前技术栈：.NET 11 / ASP.NET Core / Raindrop.CQRS(MediatR) / Raindrop.Data(EF Core) / RabbitMQ / Redis(待沉淀包) / Raindrop.AppConfiguration / OpenTelemetry。
 
-基础依赖版本集中维护在根目录 `Directory.Build.props`：EF Core 与 Microsoft 扩展库为 10.0.13，Npgsql 与 PostgreSQL Provider 为 10.0.3，Mapster 为 10.0.13 稳定版，RabbitMQ.Client 为 7.2.2，FluentValidation 为 12.2.0。OpenTelemetry SDK／Exporter／Hosting 为 1.19.1，ASP.NET Core instrumentation 为 1.19.0。测试使用 Microsoft.NET.Test.Sdk 18.11.0、coverlet.collector 10.1.0、xUnit 2.9.3 和 Visual Studio runner 3.1.5。Apollo Configuration 为 2.11.0；内嵌 MediatR 源码基线为 12.5.0。
+基础依赖版本集中维护在根目录 `Directory.Build.props`：EF Core 与 Microsoft 扩展库为 11.0.1，Npgsql 与 PostgreSQL Provider 为 11.0.0，Mapster 为 10.0.16 稳定版，RabbitMQ.Client 为 7.3.1，FluentValidation 为 12.2.0。OpenTelemetry SDK／Exporter／Hosting 为 1.22.0，ASP.NET Core instrumentation 为 1.22.0。测试使用 Microsoft.NET.Test.Sdk 18.13.0、coverlet.collector 10.1.1、xUnit 2.9.3 和 Visual Studio runner 4.0.2。Apollo Configuration 为 3.0.0；内嵌 MediatR 源码基线为 12.5.0。
 
 ## §0 黄金三条
 
@@ -27,7 +27,7 @@
 7. **配置根策略**：Raindrop.AppConfiguration 支持配置管理。业务服务是否要求单一应用配置根，例如 `AppConfiguration`，而框架包内部配置继续使用 package options/internal options？
 8. **SQL 管理策略**：当前框架仓库没有统一 `sql/` 目录，样例也以演示为主。业务服务是否采用 `sql/vX.Y.sql + sql/update.sql`，还是使用 EF Migration？
 9. **Redis 与分布式锁包**：仓库里还没有 `Raindrop.Redis` 或 RedLock 封装。相关规范先作为应用建议，等包沉淀后再升级为红线。
-10. **发布版本来源**：当前 `make.ps1` 和 `Makefile` 固定 `0.0.2`。是否改成由 `Directory.Build.props`、tag 或 CHANGELOG 首行驱动？
+10. **发布版本来源**：当前 `make.ps1` 和 `Makefile` 固定 `0.0.3`。是否改成由 `Directory.Build.props`、tag 或 CHANGELOG 首行驱动？
 
 ## §1 仓库结构与包边界
 

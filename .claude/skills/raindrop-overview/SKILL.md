@@ -7,7 +7,7 @@ description: 了解 Raindrop 项目整体架构、模块职责、技术栈和编
 
 ## 一句话定义
 
-Raindrop 是一个**小型 .NET 微服务框架骨架**，基于 .NET 10.0，提供 DDD 领域建模、CQRS、事件总线、配置管理和 ASP.NET Core 可观测性等基础能力。
+Raindrop 是一个**小型 .NET 微服务框架骨架**，基于 .NET 11.0，提供 DDD 领域建模、CQRS、事件总线、配置管理和 ASP.NET Core 可观测性等基础能力。
 
 ## 分层架构
 
@@ -62,7 +62,7 @@ Raindrop 是一个**小型 .NET 微服务框架骨架**，基于 .NET 10.0，提
 
 ## 关键技术栈
 
-- **运行时**: .NET 10.0
+- **运行时**: .NET 11.0
 - **数据库**: PostgreSQL（通过 Npgsql + EF Core）
 - **消息队列**: RabbitMQ
 - **缓存**: Redis（可选，127.0.0.1:6379，无密码）

@@ -7,7 +7,7 @@
     <IsPackable>true</IsPackable>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 
-    <Version>0.0.2</Version>
+    <Version>0.0.3</Version>
     <Authors>rain lan</Authors>
 
     <PackageProjectUrl>https://github.com/rain-lan/Raindrop</PackageProjectUrl>

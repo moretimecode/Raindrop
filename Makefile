@@ -16,7 +16,7 @@
 #   make push-server
 
 # ── 配置 ──────────────────────────────────────────────
-VERSION        := 0.0.2
+VERSION        := 0.0.3
 LOCAL_REPO     := $(CURDIR)/nuget-local
 NUGET_SOURCE   := raindrop-local
 REMOTE_SOURCE  := $(or $(NUGET_SERVER_URL),<UNCONFIGURED>)
@@ -45,8 +45,11 @@ build:
 	@ls -1 "$(LOCAL_REPO)"/*.nupkg 2>/dev/null || echo "  (no packages)"
 	@echo ""
 	@echo "=== Register local NuGet source (if needed) ==="
-	@dotnet nuget list source | grep -q "$(NUGET_SOURCE)" 2>/dev/null || \
-		dotnet nuget add source "$(LOCAL_REPO)" --name "$(NUGET_SOURCE)"
+	@if dotnet nuget list source | grep -q "$(NUGET_SOURCE)" 2>/dev/null; then \
+		dotnet nuget update source "$(NUGET_SOURCE)" --source "$(LOCAL_REPO)"; \
+	else \
+		dotnet nuget add source "$(LOCAL_REPO)" --name "$(NUGET_SOURCE)"; \
+	fi
 	@echo ""
 	@echo "Done. Local repo: $(LOCAL_REPO)"
 	@echo "Other projects can use NuGet source '$(NUGET_SOURCE)' to consume packages."

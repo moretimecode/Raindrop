@@ -26,10 +26,10 @@ dotnet build Raindrop.slnx
 dotnet test Raindrop.slnx
 ```
 
-本地 NuGet 仓库位于 `nuget-local/`，对应 NuGet 源名称为 `raindrop-local`。当前框架包版本为 `0.0.2`；使用 Makefile 时通过 `VERSION` 指定版本：
+本地 NuGet 仓库位于 `nuget-local/`，对应 NuGet 源名称为 `raindrop-local`。当前框架包版本为 `0.0.3`，目标框架为 .NET 11；使用 Makefile 时通过 `VERSION` 指定版本：
 
 ```bash
-make build VERSION=0.0.2
+make build VERSION=0.0.3
 make list-local
 ```
 
